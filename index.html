@@ -82,6 +82,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #yax{flex:none;display:block}
 #cscroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
 #cscroll::-webkit-scrollbar{display:none}
+.chart-leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;padding:0 16px 10px;color:var(--mute,#98a1c2);font-size:12px}
+.chart-leg span{display:inline-flex;align-items:center;gap:6px}
+.chart-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.chart-leg i.dash{background:repeating-linear-gradient(90deg,#ff9f6b 0 5px,transparent 5px 8px);height:2px}
 #chart{display:block}
 .chart-hint{text-align:center;color:var(--sub);font-size:12px;margin-top:8px}
 .to-today{flex:none;white-space:nowrap;height:32px;padding:0 12px;margin-left:6px;border-radius:16px;background:var(--surface2);color:#fff;font-size:13px;font-weight:600}
@@ -175,6 +179,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
   </div>
   <div class="chart-card"><svg id="yax" width="32" height="236" aria-hidden="true"></svg><div id="cscroll"><svg id="chart" height="236" role="img" aria-label="血壓趨勢圖，可左右滑動查看過往記錄"></svg></div></div>
   <div class="chart-hint">左右滑動可查看過往記錄，點長條看當天數值</div>
+  <div class="chart-leg"><span><i style="background:#fff"></i>收縮壓 7 天平均</span><span><i style="background:#8fd3ff"></i>舒張壓 7 天平均</span><span><i class="dash"></i>135/85 家庭血壓標準</span></div>
   <div id="list"></div>
   <button class="fab" onclick="go('new')"><i data-ic="plus" data-s="22"></i>新增記錄</button>
 </section>
@@ -427,8 +432,9 @@ function buildDays(N){
   if(records.length){const f=dMid(new Date(records[0].ts));if(f<startD)startD=f;}
   const total=Math.round((today-startD)/DAY)+1,days=new Array(total).fill(null);
   records.forEach(r=>{const k=Math.round((dMid(new Date(r.ts))-startD)/DAY);if(k<0||k>=total)return;
-    const o=days[k]=days[k]||{sMin:999,sMax:0,dMin:999,dMax:0};
-    o.sMin=Math.min(o.sMin,r.sys);o.sMax=Math.max(o.sMax,r.sys);o.dMin=Math.min(o.dMin,r.dia);o.dMax=Math.max(o.dMax,r.dia);});
+    const o=days[k]=days[k]||{sMin:999,sMax:0,dMin:999,dMax:0,sS:0,dS:0,n:0};
+    o.sMin=Math.min(o.sMin,r.sys);o.sMax=Math.max(o.sMax,r.sys);o.dMin=Math.min(o.dMin,r.dia);o.dMax=Math.max(o.dMax,r.dia);o.sS+=r.sys;o.dS+=r.dia;o.n++;});
+  days.forEach(o=>{if(o){o.sA=Math.round(o.sS/o.n);o.dA=Math.round(o.dS/o.n);}});
   return {startD,total,days};
 }
 function drawChart(){
@@ -445,21 +451,26 @@ function drawChart(){
   [40,68,96,124,152,180].forEach(v=>{
     yh+=`<text x="0" y="${y(v)+4}" fill="#98a1c2" font-size="12" font-weight="600">${v}</text>`;
     h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.09)" stroke-dasharray="3 5"/>`;});
-  const bw=Math.max(4,Math.min(26,colW*.6));
+  const bw=Math.max(4,Math.min(26,colW*.6));let bub='';
   for(let i=0;i<total;i++){
     const d=new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+i),cx=colW*(i+.5),o=days[i];
-    if(o){const li=level(o.sMax,o.dMin),y1=y(o.sMax);
-      h+=`<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(bw,y(o.dMin)-y1)}" rx="${bw/2}" fill="url(#g${li})"/>`;}
+    if(o){const li=level(o.sA,o.dA),y1=y(o.sA);
+      h+=`<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(bw,y(o.dA)-y1)}" rx="${bw/2}" fill="url(#g${li})"/>`;}
     const dt=d.getDate(),lab=N===7||dt===1||dt%5===0&&dt<=25;
     if(lab){const first=dt===1;
       h+=`<text x="${cx}" y="${bot+26}" text-anchor="middle" fill="${first?'#fff':'#98a1c2'}" font-size="${N===7?11.5:11}" font-weight="${first?700:600}">${md(d).replace('/','-')}</text>`;
       if(first||i===0)h+=`<text x="${cx}" y="${bot+44}" text-anchor="middle" fill="#6f789a" font-size="11" font-weight="600">${d.getFullYear()}</text>`;}
     if(i===sel&&o){const tx=Math.min(W-16,Math.max(16,cx));
-      h+=`<text x="${tx}" y="${y(o.sMax)-8}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.sMax}</text><text x="${tx}" y="${Math.max(y(o.dMin),y(o.sMax)+bw)+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.dMin}</text>`;
-      // 點選長條：黑色提示泡泡顯示分級（約 2.5 秒後自動消失）
-      if(cv.bubble){const nm=LEVELS[level(o.sMax,o.dMin)].n,bwid=nm.length*15+26,bx=Math.min(W-bwid-2,Math.max(2,cx-bwid/2)),by=Math.max(2,y(o.sMax)-8-15-6-30),px=Math.min(bx+bwid-14,Math.max(bx+14,cx));
-      h+=`<g><rect x="${bx}" y="${by}" width="${bwid}" height="30" rx="10" fill="#000"/><path d="M${px-6} ${by+30}L${px} ${by+36}L${px+6} ${by+30}Z" fill="#000"/><text x="${bx+bwid/2}" y="${by+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${nm}</text></g>`;}}
+      h+=`<text x="${tx}" y="${y(o.sA)-8}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.sA}</text><text x="${tx}" y="${Math.max(y(o.dA),y(o.sA)+bw)+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.dA}</text>`;
+      // 點選長條：黑色提示泡泡顯示分級；一天多次時再列出次數與高低範圍（約 2.5 秒後自動消失）
+      if(cv.bubble){const nm=LEVELS[level(o.sA,o.dA)].n,sub=o.n>1?`${o.n} 次　收縮 ${o.sMin}–${o.sMax}　舒張 ${o.dMin}–${o.dMax}`:'',bwid=Math.max(nm.length*15+26,sub?sub.length*12+22:0),bh=sub?50:30,bx=Math.min(W-bwid-2,Math.max(2,cx-bwid/2)),by=Math.max(2,y(o.sA)-8-15-6-bh),px=Math.min(bx+bwid-14,Math.max(bx+14,cx));
+      bub=`<g><rect x="${bx}" y="${by}" width="${bwid}" height="${bh}" rx="10" fill="#000"/><path d="M${px-6} ${by+bh}L${px} ${by+bh+6}L${px+6} ${by+bh}Z" fill="#000"/><text x="${bx+bwid/2}" y="${by+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${nm}</text>${sub?`<text x="${bx+bwid/2}" y="${by+39}" text-anchor="middle" fill="#c9cfe6" font-size="12" font-weight="600">${sub}</text>`:''}</g>`;}}
   }
+  // 7 天移動平均線（收縮壓、舒張壓）與 135/85 家庭血壓參考線
+  const ma=(k)=>{const pts=[];for(let i=0;i<total;i++){if(!days[i])continue;let a=0,c=0;for(let j=Math.max(0,i-6);j<=i;j++)if(days[j]){a+=days[j][k];c++;}pts.push([colW*(i+.5),y(a/c)]);}return pts;};
+  const poly=(pts,col,dash)=>pts.length>1?`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="1 5"':''} opacity=".95" pointer-events="none"/>`:'';
+  [[135,'#ff9f6b'],[85,'#ff9f6b']].forEach(([v,c])=>{h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="6 4" pointer-events="none"/>`;});
+  h+=poly(ma('sA'),'#ffffff')+poly(ma('dA'),'#8fd3ff')+bub;
   if(!records.length)h+=`<text x="${vw/2}" y="${(top+bot)/2}" text-anchor="middle" fill="#98a1c2" font-size="16">還沒有記錄</text>`;
   const keep=cv.drawn?cv.rightDays:0;
   $('yax').innerHTML=yh;
