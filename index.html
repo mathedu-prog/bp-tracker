@@ -206,6 +206,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
     <button class="btn" onclick="addTime()"><i data-ic="plus" data-s="20"></i>新增時段</button>
     <label class="sw" style="margin-top:12px"><span>Email 提醒</span><input type="checkbox" id="rmMail"></label>
     <label class="sw"><span>開啟 App 時提示</span><input type="checkbox" id="rmApp"></label>
+    <label class="sw"><span>滾輪音效</span><input type="checkbox" id="sndOn" onchange="try{localStorage.setItem('bpSnd',this.checked?'1':'0')}catch(e){};unlockAudio();tick()"></label>
     <small>Email 由 Google 帳號信箱寄出，實際時間約有 ±15 分鐘誤差；若 2 小時內已記錄則不寄。要在手機上跳出通知，請下載行事曆提醒，用手機的行事曆開啟。</small>
     <button class="btn" onclick="downloadIcs()"><i data-ic="calendar" data-s="20"></i>下載行事曆提醒 (.ics)</button>
   </div>
@@ -437,9 +438,9 @@ function drawChart(){
   const y=v=>bot-(Math.min(max,Math.max(min,v))-min)/(max-min)*(bot-top);
   cv.colW=colW;cv.startD=startD;cv.total=total;cv.days=days;
   // 選取的日期：預設最近一天有記錄的
-  let sel=cv.selMs==null?-1:Math.round((cv.selMs-startD.getTime())/DAY);
+  let sel=(cv.selMs==null||!cv.bubble)?-1:Math.round((cv.selMs-startD.getTime())/DAY);
   if(sel<0||sel>=total||!days[sel]){sel=-1;for(let i=total-1;i>=0;i--)if(days[i]){sel=i;break;}}
-  cv.selMs=sel>=0?new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+sel).getTime():null;
+  cv.selMs=(cv.bubble&&sel>=0)?new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+sel).getTime():null;
   let yh='',h='<defs>'+LEVELS.map((l,k)=>`<linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.c}"/><stop offset="1" stop-color="${mix(l.c)}"/></linearGradient>`).join('')+'</defs>';
   [40,68,96,124,152,180].forEach(v=>{
     yh+=`<text x="0" y="${y(v)+4}" fill="#98a1c2" font-size="12" font-weight="600">${v}</text>`;
@@ -506,6 +507,17 @@ function checkBanner(){
 /* ---- 滾輪 ---- */
 const IH=56;
 let wheelQuiet=0;
+/* 滾輪音效：WebAudio 合成短促「答」聲，不需音檔；可在設定關閉 */
+let AC=null;
+const sndOn=()=>{try{return localStorage.getItem('bpSnd')!=='0';}catch(e){return true;}};
+function unlockAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
+function tick(){
+  if(!AC||AC.state!=='running'||!sndOn())return;
+  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(1500,t);o.frequency.exponentialRampToValueAtTime(700,t+.03);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.045);
+  o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.06);}
+['touchstart','pointerdown','wheel'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
 function buildWheel(el,min,max,val,cb){
   el.innerHTML='';const frag=document.createDocumentFragment();
   for(let v=min;v<=max;v++){const d=document.createElement('div');d.textContent=v;frag.appendChild(d);}
@@ -517,7 +529,8 @@ function buildWheel(el,min,max,val,cb){
     el.children[v-min].classList.add('on');
     const had=cur!==-1;cur=v;
     if(!had)return;
-    if(performance.now()-wheelQuiet>350&&navigator.vibrate){try{navigator.vibrate(5);}catch(e){}} // 輕微「喀」一聲的觸覺
+    if(performance.now()-wheelQuiet>350&&navigator.vibrate){try{navigator.vibrate(5);}catch(e){}}
+    if(performance.now()-wheelQuiet>350)tick(); // 輕微「喀」一聲的觸覺＋音效
     cb();};
   el._get=get;
   el.onscroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;mark();});};
@@ -553,7 +566,7 @@ async function del(id){if(!confirm('刪除這筆記錄？'))return;try{records=a
 
 /* ---- 設定 / 提醒 ---- */
 function fillSettings(){
-  const s=settings;$('rmOn').checked=s.enabled;$('rmMail').checked=s.email;$('rmApp').checked=s.inapp;
+  const s=settings;$('rmOn').checked=s.enabled;$('rmMail').checked=s.email;$('rmApp').checked=s.inapp;$('sndOn').checked=sndOn();
   $('rmTimes').innerHTML='';s.times.forEach(addTime);$('prev').innerHTML='';fillCfg();
 }
 function addTime(t){
