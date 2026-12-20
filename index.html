@@ -179,7 +179,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
   </div>
   <div class="chart-card"><svg id="yax" width="32" height="236" aria-hidden="true"></svg><div id="cscroll"><svg id="chart" height="236" role="img" aria-label="血壓趨勢圖，可左右滑動查看過往記錄"></svg></div></div>
   <div class="chart-hint">左右滑動可查看過往記錄，點長條看當天數值</div>
-  <div class="chart-leg"><span><i style="background:#fff"></i>收縮壓 7 天平均</span><span><i style="background:#8fd3ff"></i>舒張壓 7 天平均</span><span><i class="dash"></i>135/85 家庭血壓標準</span></div>
+  <div class="chart-leg" id="leg"><span><i style="background:#fff"></i>收縮壓 7 天平均</span><span><i style="background:#8fd3ff"></i>舒張壓 7 天平均</span></div>
   <div id="list"></div>
   <button class="fab" onclick="go('new')"><i data-ic="plus" data-s="22"></i>新增記錄</button>
 </section>
@@ -448,8 +448,8 @@ function drawChart(){
   if(sel<0||sel>=total||!days[sel]){sel=-1;for(let i=total-1;i>=0;i--)if(days[i]){sel=i;break;}}
   cv.selMs=(cv.bubble&&sel>=0)?new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+sel).getTime():null;
   let yh='',h='<defs>'+LEVELS.map((l,k)=>`<linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.c}"/><stop offset="1" stop-color="${mix(l.c)}"/></linearGradient>`).join('')+'</defs>';
-  [40,68,96,124,152,180].forEach(v=>{
-    yh+=`<text x="0" y="${y(v)+4}" fill="#98a1c2" font-size="12" font-weight="600">${v}</text>`;
+  [40,85,110,135,160,180].forEach(v=>{const hl=v===85||v===135; // 85、135 為家庭血壓標準，縱軸特別標出
+    yh+=`<text x="0" y="${y(v)+4}" fill="${hl?'#ff9f6b':'#98a1c2'}" font-size="12" font-weight="${hl?800:600}">${v}</text>`;
     h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.09)" stroke-dasharray="3 5"/>`;});
   const bw=Math.max(4,Math.min(26,colW*.6));let bub='';
   for(let i=0;i<total;i++){
@@ -466,11 +466,12 @@ function drawChart(){
       if(cv.bubble){const nm=LEVELS[level(o.sA,o.dA)].n,sub=o.n>1?`${o.n} 次　收縮 ${o.sMin}–${o.sMax}　舒張 ${o.dMin}–${o.dMax}`:'',bwid=Math.max(nm.length*15+26,sub?sub.length*12+22:0),bh=sub?50:30,bx=Math.min(W-bwid-2,Math.max(2,cx-bwid/2)),by=Math.max(2,y(o.sA)-8-15-6-bh),px=Math.min(bx+bwid-14,Math.max(bx+14,cx));
       bub=`<g><rect x="${bx}" y="${by}" width="${bwid}" height="${bh}" rx="10" fill="#000"/><path d="M${px-6} ${by+bh}L${px} ${by+bh+6}L${px+6} ${by+bh}Z" fill="#000"/><text x="${bx+bwid/2}" y="${by+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${nm}</text>${sub?`<text x="${bx+bwid/2}" y="${by+39}" text-anchor="middle" fill="#c9cfe6" font-size="12" font-weight="600">${sub}</text>`:''}</g>`;}}
   }
-  // 7 天移動平均線（收縮壓、舒張壓）與 135/85 家庭血壓參考線
+  // 7 天移動平均線（只在月檢視顯示）
   const ma=(k)=>{const pts=[];for(let i=0;i<total;i++){if(!days[i])continue;let a=0,c=0;for(let j=Math.max(0,i-6);j<=i;j++)if(days[j]){a+=days[j][k];c++;}pts.push([colW*(i+.5),y(a/c)]);}return pts;};
   const poly=(pts,col,dash)=>pts.length>1?`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="1 5"':''} opacity=".95" pointer-events="none"/>`:'';
-  [[135,'#ff9f6b'],[85,'#ff9f6b']].forEach(([v,c])=>{h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="6 4" pointer-events="none"/>`;});
-  h+=poly(ma('sA'),'#ffffff')+poly(ma('dA'),'#8fd3ff')+bub;
+  if(view==='month')h+=poly(ma('sA'),'#ffffff')+poly(ma('dA'),'#8fd3ff');
+  h+=bub;
+  $('leg').style.display=view==='month'?'':'none';
   if(!records.length)h+=`<text x="${vw/2}" y="${(top+bot)/2}" text-anchor="middle" fill="#98a1c2" font-size="16">還沒有記錄</text>`;
   const keep=cv.drawn?cv.rightDays:0;
   $('yax').innerHTML=yh;
