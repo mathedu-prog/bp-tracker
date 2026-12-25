@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2035">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2035" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4fa" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,6 +18,7 @@
 :root{
   --bg:#1b2035;--surface:#262d48;--surface2:#303860;--line:rgba(255,255,255,.07);
   --text:#f3f5fb;--sub:#98a1c2;--accent:#5b8cff;--accent-press:#4a78e8;
+  --line2:rgba(255,255,255,.14);--track:#3b4468;--wheel-dim:#ffffff40;--grid:rgba(255,255,255,.09);--mute:#6f789a;--ma2:#8fd3ff;--warn:#ff9f6b;color-scheme:dark;
   --r-lg:22px;--r-md:16px;--r-sm:12px;
   --safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);
 }
@@ -42,12 +44,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .top.sub h1{font-size:22px;font-weight:700;letter-spacing:0}
 .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--text);transition:transform .12s,background .15s}
 .icon-btn:active{transform:scale(.92);background:var(--surface2)}
-.icon-btn.sm{width:36px;height:36px;background:transparent;border-color:transparent;color:var(--sub)}
-.pill-btn{background:var(--accent);color:#fff;height:40px;padding:0 20px;border-radius:20px;font-weight:700;font-size:16px;transition:transform .12s,background .15s}
+.icon-btn.sm{width:44px;height:44px;background:transparent;border-color:transparent;color:var(--sub)}
+.pill-btn{background:var(--accent);color:#fff;height:44px;padding:0 20px;border-radius:20px;font-weight:700;font-size:16px;transition:transform .12s,background .15s}
 .pill-btn:active{transform:scale(.95);background:var(--accent-press)}
 
 /* sync status */
-.sync{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;min-height:22px;cursor:pointer;margin:0 2px 10px}
+.sync{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;min-height:44px;cursor:pointer;margin:0 2px}
 
 /* hero */
 .hero{border-radius:var(--r-lg);padding:20px;border:1px solid var(--line);background:var(--surface)}
@@ -57,7 +59,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .h-num i{font-style:normal;color:var(--sub);font-weight:300;margin:0 4px}
 .h-num small{font-size:14px;color:var(--sub);font-weight:500;letter-spacing:0;margin-left:8px}
 .h-side{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,transparent);color:#fff;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--text);white-space:nowrap}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c,#16b96e);display:inline-block;flex:none}
 .pulse{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:14px}
 .empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--sub);padding:18px 0 8px}
@@ -67,9 +69,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .ctl{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px;gap:8px}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{height:32px;padding:0 20px;border-radius:9px;font-size:15px;font-weight:600;color:var(--sub);transition:background .18s,color .18s}
-.seg button.on{background:var(--surface2);color:#fff;box-shadow:0 1px 3px #0004}
+.seg button.on{background:var(--surface2);color:var(--text);box-shadow:0 1px 3px #0004}
 .nav{display:flex;align-items:center;gap:2px;color:var(--sub);font-size:14px;font-weight:600}
-.nav button{width:36px;height:36px;display:grid;place-items:center;color:var(--text);border-radius:50%}
+.nav button{width:44px;height:44px;display:grid;place-items:center;color:var(--text);border-radius:50%}
 .nav button:active{background:var(--surface)}.nav button:disabled{opacity:.25;pointer-events:none}
 
 /* stats + chart */
@@ -82,13 +84,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #yax{flex:none;display:block}
 #cscroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
 #cscroll::-webkit-scrollbar{display:none}
-.chart-leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;padding:0 16px 10px;color:var(--mute,#98a1c2);font-size:12px}
+.chart-leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;padding:0 16px 10px;color:var(--sub);font-size:12px}
 .chart-leg span{display:inline-flex;align-items:center;gap:6px}
 .chart-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
 .chart-leg i.dash{background:repeating-linear-gradient(90deg,#ff9f6b 0 5px,transparent 5px 8px);height:2px}
 #chart{display:block}
 .chart-hint{text-align:center;color:var(--sub);font-size:12px;margin-top:8px}
-.to-today{flex:none;white-space:nowrap;height:32px;padding:0 12px;margin-left:6px;border-radius:16px;background:var(--surface2);color:#fff;font-size:13px;font-weight:600}
+.to-today{flex:none;white-space:nowrap;height:32px;padding:0 12px;margin-left:6px;border-radius:16px;background:var(--surface2);color:var(--text);font-size:13px;font-weight:600}
 .to-today:active{filter:brightness(1.2)}
 .nav .to-today{width:auto;height:32px;padding:0 14px;border-radius:16px}
 .nav{min-width:0}.nav #range{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -104,7 +106,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .r-meta{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
 .r-t{color:var(--sub);font-size:13px;margin-top:8px}
 .note{color:var(--text);opacity:.8;font-size:14px;margin-top:6px;line-height:1.4;word-break:break-word}
-.more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:12px;color:var(--sub);font-size:14px;font-weight:600;border-radius:var(--r-sm)}
+.more{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:12px;color:var(--sub);font-size:14px;font-weight:600;border-radius:var(--r-sm)}
 .more:active{background:var(--surface)}
 
 /* FAB */
@@ -123,10 +125,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .labels div{flex:1;text-align:center;font-size:15px;font-weight:600;color:var(--sub);padding:14px 0 4px}
 .wheels{position:relative;height:280px;margin-top:4px}
 .wheels::before{content:"";position:absolute;left:0;right:0;top:112px;height:56px;border-radius:28px;background:#16b96e;opacity:.95;transition:background .25s}
-.wheels::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(var(--bg) 0,rgba(27,32,53,0) 32%,rgba(27,32,53,0) 68%,var(--bg) 100%)}
+.wheels::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 0%,transparent) 32%,color-mix(in srgb,var(--bg) 0%,transparent) 68%,var(--bg) 100%)}
 .wheel{flex:1;height:280px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;position:relative;padding:112px 0;contain:layout paint;z-index:1}
 .wheel::-webkit-scrollbar{display:none}
-.wheel div{height:56px;line-height:56px;text-align:center;font-size:30px;font-weight:800;scroll-snap-align:center;color:#ffffff40;transition:transform .12s ease-out,color .12s}
+.wheel div{height:56px;line-height:56px;text-align:center;font-size:30px;font-weight:800;scroll-snap-align:center;color:var(--wheel-dim);transition:transform .12s ease-out,color .12s}
 .wheel div.on{color:#fff;transform:scale(1.4)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;margin-top:16px}
 .card h2{margin:0 0 14px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
@@ -137,18 +139,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .status .n .dot{width:14px;height:14px}
 .status .d{color:var(--sub);font-size:15px;margin:10px 0 4px;line-height:1.5}
 .bar{display:flex;gap:6px;margin-top:14px}.bar i{flex:1;height:8px;border-radius:4px;opacity:.35;transition:opacity .2s,transform .2s}.bar i.cur{opacity:1;transform:scaleY(1.6)}
-input[type=datetime-local],input[type=time],input[type=text],input[type=password],textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;font:inherit;font-size:17px;color-scheme:dark;appearance:none;-webkit-appearance:none}
+input[type=datetime-local],input[type=time],input[type=text],input[type=password],textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;font:inherit;font-size:17px;appearance:none;-webkit-appearance:none}
 textarea{margin-top:12px;height:76px;font-size:16px;resize:none}
-input::placeholder,textarea::placeholder{color:#6e7799}
+input::placeholder,textarea::placeholder{color:var(--mute)}
 
 /* settings */
 .sw{display:flex;align-items:center;justify-content:space-between;font-size:17px;padding:12px 0;border-top:1px solid var(--line)}
 .sw:first-of-type{border-top:0}
-.sw input{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:#3b4468;position:relative;transition:background .2s;flex:none;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--track);position:relative;transition:background .2s;flex:none;cursor:pointer}
 .sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0005;transition:transform .2s}
 .sw input:checked{background:#16b96e}.sw input:checked::after{transform:translateX(20px)}
 .tm{display:flex;gap:6px;align-items:center;margin:8px 0}.tm input{flex:1}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.14);font-size:16px;font-weight:600;transition:background .15s,transform .12s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:12px;border-radius:var(--r-sm);border:1px solid var(--line2);font-size:16px;font-weight:600;transition:background .15s,transform .12s}
 .btn:active{background:var(--surface2);transform:scale(.98)}
 .btn.primary{background:var(--accent);border-color:transparent;color:#fff}
 .btn.primary:active{background:var(--accent-press)}
@@ -160,15 +162,66 @@ input::placeholder,textarea::placeholder{color:#6e7799}
 .prev table{width:100%;border-collapse:collapse;margin:6px 0;color:var(--sub)}.prev td{padding:4px 2px}
 .prev .pill-btn{width:100%;height:46px;margin-top:10px;border-radius:12px}
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);background:rgba(10,12,24,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border:1px solid var(--line);padding:11px 18px;border-radius:22px;font-size:14px;font-weight:600;display:none;z-index:9;max-width:90%;text-align:center}
+
+/* ---- 淺色模式（跟隨系統自動切換） ---- */
+@media (prefers-color-scheme:light){:root{
+  --bg:#f2f4fa;--surface:#fff;--surface2:#e7ebf7;--line:rgba(20,30,70,.08);--line2:rgba(20,30,70,.16);
+  --text:#161b2e;--sub:#5d6788;--accent:#3d6df0;--accent-press:#2f5bd6;--track:#c8cfe3;--wheel-dim:rgba(22,27,46,.28);
+  --grid:rgba(22,27,46,.1);--mute:#8a93b0;--ma2:#2b9bd8;--warn:#d9631c;color-scheme:light}
+  .fab{box-shadow:0 10px 28px rgba(61,109,240,.3),0 2px 6px #0002}
+  .seg button.on{box-shadow:0 1px 3px #0002}}
+
+/* ---- 觸控目標：外觀不變，點擊範圍擴大到 44px ---- */
+.seg button,.to-today,.banner .go{position:relative}
+.seg button::after,.to-today::after,.banner .go::after{content:"";position:absolute;inset:-6px -2px}
+.rec .del{margin:-6px -2px 0 0}
+.btn:disabled{opacity:.55;pointer-events:none}
+
+/* ---- 對話框、首次引導、更新提示、啟動畫面 ---- */
+.dlg,.onb{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(8,10,22,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px 16px calc(16px + var(--safe-b))}
+.dlg.on,.onb.on{display:flex;animation:fade .18s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.dlg-box,.onb-box{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 20px 16px;box-shadow:0 20px 60px #0006;animation:rise .24s cubic-bezier(.2,.8,.2,1)}
+.dlg-box h3{margin:0 0 8px;font-size:19px}
+.dlg-box p{margin:0 0 16px;color:var(--sub);font-size:15px;line-height:1.6;white-space:pre-line}
+.dlg-b{display:flex;gap:10px}.dlg-b .btn{margin-top:0;flex:1}
+.btn.danger{background:#ef4444;border-color:transparent;color:#fff}
+.onb-box{padding-top:26px;max-height:92vh;overflow:auto}
+.onb-box .lg{display:block;width:72px;height:72px;border-radius:18px;margin:0 auto 12px}
+.onb-box h3{margin:0;text-align:center;font-size:22px}
+.onb-box .s{margin:4px 0 14px;text-align:center;color:var(--sub);font-size:14px}
+.onb-box ul{list-style:none;margin:0 0 6px;padding:0}
+.onb-box li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15px;line-height:1.5}
+.onb-box li .ic{color:var(--accent);margin-top:2px}
+.onb-box li b{display:block;font-size:16px}
+.onb-box li span{color:var(--sub);font-size:14px}
+@media (min-width:600px){.dlg,.onb{align-items:center}}
+.toast{align-items:center;gap:10px}
+.toast button{color:#8fb0ff;font-weight:800;font-size:14px;min-height:44px;padding:0 6px;margin:-12px -8px -12px 0}
+.upd{position:fixed;left:50%;top:calc(10px + var(--safe-t));transform:translate(-50%,-220%);z-index:40;display:flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:4px 4px 4px 16px;border-radius:28px;font-size:15px;font-weight:600;box-shadow:0 8px 24px #0005;transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:94%}
+.upd.on{transform:translate(-50%,0)}
+.upd button{min-height:44px;padding:0 14px;border-radius:22px;font-weight:800;white-space:nowrap}
+.upd #updBtn{background:#fff;color:var(--accent-press)}
+.upd .later{font-weight:600;opacity:.9}
+#splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .3s}
+#splash.off{opacity:0;pointer-events:none}
+#splash img{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 36px #0004}
+#splash b{font-size:22px;letter-spacing:.5px}
+.skel{height:150px;border-radius:14px;background:linear-gradient(90deg,var(--surface2),transparent,var(--surface2));background-size:200% 100%;animation:sh 1.2s linear infinite;opacity:.5}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.dlg.on,.onb.on,.dlg-box,.onb-box,.skel{animation:none!important}.upd{transition:none}}
 </style>
 </head>
 <body>
+<!-- 啟動畫面：資料載入完成後淡出，開啟時不閃白 -->
+<div id="splash" aria-hidden="true"><img src="icon-192.png" alt=""><b>血壓記錄</b></div>
 <!-- 主畫面 -->
 <section id="home" class="screen active">
   <header class="top"><h1>血壓</h1><button class="icon-btn" onclick="go('settings')" aria-label="設定"><i data-ic="settings"></i></button></header>
   <div class="sync" id="sync"></div>
   <div class="banner" id="banner"><span><i data-ic="bell" data-s="20"></i>該量血壓了</span><button class="go" onclick="go('new')">立即記錄</button><button class="icon-btn sm" aria-label="關閉" onclick="$('banner').style.display='none'"><i data-ic="x" data-s="18"></i></button></div>
-  <div class="hero" id="hero"></div>
+  <div class="hero" id="hero"><div class="skel"></div></div>
   <div class="ctl">
     <div class="seg"><button id="vWeek" class="on" onclick="setView('week')">週</button><button id="vMonth" onclick="setView('month')">月</button></div>
     <div class="nav"><span id="range"></span><button class="to-today" id="toToday" style="display:none" onclick="toToday()">今天</button></div>
@@ -179,7 +232,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
   </div>
   <div class="chart-card"><svg id="yax" width="32" height="236" aria-hidden="true"></svg><div id="cscroll"><svg id="chart" height="236" role="img" aria-label="血壓趨勢圖，可左右滑動查看過往記錄"></svg></div></div>
   <div class="chart-hint">左右滑動可查看過往記錄，點長條看當天數值</div>
-  <div class="chart-leg" id="leg"><span><i style="background:#fff"></i>收縮壓 7 天平均</span><span><i style="background:#8fd3ff"></i>舒張壓 7 天平均</span></div>
+  <div class="chart-leg" id="leg"><span><i style="background:var(--text)"></i>收縮壓 7 天平均</span><span><i style="background:var(--ma2)"></i>舒張壓 7 天平均</span></div>
   <div id="list"></div>
   <button class="fab" onclick="go('new')"><i data-ic="plus" data-s="22"></i>新增記錄</button>
 </section>
@@ -227,7 +280,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
     <div class="lbl">或讀取 Google 試算表</div>
     <input type="text" id="gsUrl" placeholder="試算表網址或 ID">
     <input type="text" id="gsTab" placeholder="工作表名稱（選填，預設第一個）" style="margin-top:8px">
-    <button class="btn" onclick="readGs()"><i data-ic="table" data-s="20"></i>讀取</button>
+    <button class="btn" id="gsBtn" onclick="readGs()"><i data-ic="table" data-s="20"></i>讀取</button>
     <small>自動辨識欄位：日期、時間、收縮壓（高壓）、舒張壓（低壓）、脈搏（心率）、備註；也支援「120/80」單欄格式。時間與收縮壓、舒張壓都相同的記錄會視為重複並略過。</small>
     <div class="prev" id="prev"></div>
   </div>
@@ -236,7 +289,7 @@ input::placeholder,textarea::placeholder{color:#6e7799}
     <small id="cfgNote" style="margin:0 0 12px"></small>
     <input type="text" id="cfgUrl" placeholder="GAS 網頁應用程式網址（結尾是 /exec）" autocapitalize="off" autocomplete="off">
     <input type="password" id="cfgTok" placeholder="API 密碼（與 Code.gs 的 API_TOKEN 相同）" style="margin-top:8px" autocomplete="off">
-    <button class="btn primary" onclick="saveCfg()"><i data-ic="refresh-cw" data-s="20"></i>測試並儲存</button>
+    <button class="btn primary" id="cfgSave" onclick="saveCfg()"><i data-ic="refresh-cw" data-s="20"></i>測試並儲存</button>
     <button class="btn" id="cfgOff" onclick="clearCfg()"><i data-ic="cloud-off" data-s="20"></i>改回僅本機模式</button>
   </div>
   <div class="card">
@@ -245,7 +298,25 @@ input::placeholder,textarea::placeholder{color:#6e7799}
     <small id="instNote" style="margin-top:0"></small>
   </div>
 </section>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 自製對話框（取代原生 confirm） -->
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg-box"><h3 id="dlgT"></h3><p id="dlgM"></p><div class="dlg-b"><button class="btn" id="dlgN">取消</button><button class="btn primary" id="dlgY">確定</button></div></div></div>
+
+<!-- 首次使用引導 -->
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbT"><div class="onb-box">
+  <img class="lg" src="icon-192.png" alt=""><h3 id="onbT">歡迎使用血壓記錄</h3><p class="s">三步驟就能上手</p>
+  <ul>
+    <li><i data-ic="plus" data-s="22"></i><div><b>點「新增記錄」</b><span>上下滑動數字滾輪，選好收縮壓、舒張壓、脈搏再保存。</span></div></li>
+    <li><i data-ic="heart-pulse" data-s="22"></i><div><b>自動分級標色</b><span>依台中榮總（台灣高血壓指引）分成正常、偏高、第 1 期、第 2 期。</span></div></li>
+    <li><i data-ic="cloud" data-s="22"></i><div><b>資料先存在手機</b><span>可到設定連接 Google 雲端備份，也能匯入舊的血壓記錄。</span></div></li>
+  </ul>
+  <button class="btn primary" onclick="closeOnb()">開始使用</button>
+  <button class="btn" onclick="closeOnb(true)">先去設定雲端同步／匯入</button>
+</div></div>
+
+<!-- 新版本提示 -->
+<div class="upd" id="upd" role="status"><span>有新版本可用</span><button id="updBtn">立即更新</button><button class="later" onclick="$('upd').classList.remove('on')">稍後</button></div>
 
 
 <script>
@@ -296,7 +367,23 @@ function hydrateIcons(){document.querySelectorAll('i[data-ic]').forEach(e=>{e.ou
 let records=[],settings=null,view='week',listLimit=30,imp=null;
 const TZ=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Asia/Taipei';
 
-function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',3200);}
+/* 提示條：可附「復原」之類的動作按鈕 */
+function toast(m,act,ms){const t=$('toast');t.textContent=m;
+  if(act){const b=document.createElement('button');b.textContent=act.label;b.onclick=()=>{t.style.display='none';clearTimeout(toast._t);act.fn();};t.appendChild(b);}
+  t.style.display='flex';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',ms||(act?6000:3200));}
+/* 自製對話框：回傳 true（主按鈕）、false（次按鈕）、null（點外面／按 Esc）。cancel:null 表示只有一顆按鈕 */
+function dlg(o){return new Promise(res=>{
+  $('dlgT').textContent=o.title||'';$('dlgM').textContent=o.msg||'';
+  const y=$('dlgY'),n=$('dlgN'),box=$('dlg'),prev=document.activeElement;
+  y.textContent=o.ok||'確定';y.className='btn '+(o.danger?'danger':'primary');
+  n.style.display=o.cancel===null?'none':'';n.textContent=o.cancel||'取消';
+  box.classList.add('on');
+  const kd=e=>{if(e.key==='Escape')done(null);};
+  const done=v=>{box.classList.remove('on');document.removeEventListener('keydown',kd);box.onclick=y.onclick=n.onclick=null;
+    if(prev&&prev.focus)try{prev.focus();}catch(e){}res(v);};
+  document.addEventListener('keydown',kd);
+  box.onclick=e=>{if(e.target===box)done(null);};y.onclick=()=>done(true);n.onclick=()=>done(false);y.focus();});}
+function busy(id,on,txt){const b=$(id);if(!b)return;if(on){b._h=b.innerHTML;b.disabled=true;b.textContent=txt;}else{b.disabled=false;if(b._h)b.innerHTML=b._h;}}
 
 /* ---- 資料層：離線優先。記錄先存在手機，設定雲端後自動同步到 Google 試算表 ---- */
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}};
@@ -439,6 +526,7 @@ function buildDays(N){
 }
 function drawChart(){
   const sc=$('cscroll'),N=view==='week'?7:30,vw=sc.clientWidth||300;
+  const css=getComputedStyle(document.documentElement),tv=n=>css.getPropertyValue(n).trim(),TX=tv('--text'),SB=tv('--sub'),MU=tv('--mute'),GR=tv('--grid'),WN=tv('--warn'),MA2=tv('--ma2');
   const {startD,total,days}=buildDays(N);
   const colW=vw/N,W=Math.max(vw,Math.round(colW*total*100)/100),H=236,top=40,bot=200,min=40,max=180;
   const y=v=>bot-(Math.min(max,Math.max(min,v))-min)/(max-min)*(bot-top);
@@ -449,8 +537,8 @@ function drawChart(){
   cv.selMs=(cv.bubble&&sel>=0)?new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+sel).getTime():null;
   let yh='',h='<defs>'+LEVELS.map((l,k)=>`<linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.c}"/><stop offset="1" stop-color="${mix(l.c)}"/></linearGradient>`).join('')+'</defs>';
   [40,85,110,135,160,180].forEach(v=>{const hl=v===85||v===135; // 85、135 為家庭血壓標準，縱軸特別標出
-    yh+=`<text x="0" y="${y(v)+4}" fill="${hl?'#ff9f6b':'#98a1c2'}" font-size="12" font-weight="${hl?800:600}">${v}</text>`;
-    h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.09)" stroke-dasharray="3 5"/>`;});
+    yh+=`<text x="0" y="${y(v)+4}" fill="${hl?WN:SB}" font-size="12" font-weight="${hl?800:600}">${v}</text>`;
+    h+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${GR}" stroke-dasharray="3 5"/>`;});
   const bw=Math.max(4,Math.min(26,colW*.6));let bub='';
   for(let i=0;i<total;i++){
     const d=new Date(startD.getFullYear(),startD.getMonth(),startD.getDate()+i),cx=colW*(i+.5),o=days[i];
@@ -458,10 +546,10 @@ function drawChart(){
       h+=`<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${Math.max(bw,y(o.dA)-y1)}" rx="${bw/2}" fill="url(#g${li})"/>`;}
     const dt=d.getDate(),lab=N===7||dt===1||dt%5===0&&dt<=25;
     if(lab){const first=dt===1;
-      h+=`<text x="${cx}" y="${bot+26}" text-anchor="middle" fill="${first?'#fff':'#98a1c2'}" font-size="${N===7?11.5:11}" font-weight="${first?700:600}">${md(d).replace('/','-')}</text>`;
-      if(first||i===0)h+=`<text x="${cx}" y="${bot+44}" text-anchor="middle" fill="#6f789a" font-size="11" font-weight="600">${d.getFullYear()}</text>`;}
+      h+=`<text x="${cx}" y="${bot+26}" text-anchor="middle" fill="${first?TX:SB}" font-size="${N===7?11.5:11}" font-weight="${first?700:600}">${md(d).replace('/','-')}</text>`;
+      if(first||i===0)h+=`<text x="${cx}" y="${bot+44}" text-anchor="middle" fill="${MU}" font-size="11" font-weight="600">${d.getFullYear()}</text>`;}
     if(i===sel&&o){const tx=Math.min(W-16,Math.max(16,cx));
-      h+=`<text x="${tx}" y="${y(o.sA)-8}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.sA}</text><text x="${tx}" y="${Math.max(y(o.dA),y(o.sA)+bw)+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${o.dA}</text>`;
+      h+=`<text x="${tx}" y="${y(o.sA)-8}" text-anchor="middle" fill="${TX}" font-size="15" font-weight="700">${o.sA}</text><text x="${tx}" y="${Math.max(y(o.dA),y(o.sA)+bw)+20}" text-anchor="middle" fill="${TX}" font-size="15" font-weight="700">${o.dA}</text>`;
       // 點選長條：黑色提示泡泡顯示分級；一天多次時再列出次數與高低範圍（約 2.5 秒後自動消失）
       if(cv.bubble){const nm=LEVELS[level(o.sA,o.dA)].n,sub=o.n>1?`${o.n} 次　收縮 ${o.sMin}–${o.sMax}　舒張 ${o.dMin}–${o.dMax}`:'',bwid=Math.max(nm.length*15+26,sub?sub.length*12+22:0),bh=sub?50:30,bx=Math.min(W-bwid-2,Math.max(2,cx-bwid/2)),by=Math.max(2,y(o.sA)-8-15-6-bh),px=Math.min(bx+bwid-14,Math.max(bx+14,cx));
       bub=`<g><rect x="${bx}" y="${by}" width="${bwid}" height="${bh}" rx="10" fill="#000"/><path d="M${px-6} ${by+bh}L${px} ${by+bh+6}L${px+6} ${by+bh}Z" fill="#000"/><text x="${bx+bwid/2}" y="${by+20}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${nm}</text>${sub?`<text x="${bx+bwid/2}" y="${by+39}" text-anchor="middle" fill="#c9cfe6" font-size="12" font-weight="600">${sub}</text>`:''}</g>`;}}
@@ -469,10 +557,10 @@ function drawChart(){
   // 7 天移動平均線（只在月檢視顯示）
   const ma=(k)=>{const pts=[];for(let i=0;i<total;i++){if(!days[i])continue;let a=0,c=0;for(let j=Math.max(0,i-6);j<=i;j++)if(days[j]){a+=days[j][k];c++;}pts.push([colW*(i+.5),y(a/c)]);}return pts;};
   const poly=(pts,col,dash)=>pts.length>1?`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="1 5"':''} opacity=".95" pointer-events="none"/>`:'';
-  if(view==='month')h+=poly(ma('sA'),'#ffffff')+poly(ma('dA'),'#8fd3ff');
+  if(view==='month')h+=poly(ma('sA'),TX)+poly(ma('dA'),MA2);
   h+=bub;
   $('leg').style.display=view==='month'?'':'none';
-  if(!records.length)h+=`<text x="${vw/2}" y="${(top+bot)/2}" text-anchor="middle" fill="#98a1c2" font-size="16">還沒有記錄</text>`;
+  if(!records.length)h+=`<text x="${vw/2}" y="${(top+bot)/2}" text-anchor="middle" fill="${SB}" font-size="16">還沒有記錄</text>`;
   const keep=cv.drawn?cv.rightDays:0;
   $('yax').innerHTML=yh;
   const c=$('chart');c.setAttribute('width',W);c.setAttribute('viewBox',`0 0 ${W} ${H}`);c.innerHTML=h;
@@ -491,6 +579,7 @@ function updateRange(){
   cv.rightDays=Math.max(0,(sc.scrollWidth-sc.scrollLeft-sc.clientWidth)/colW);
   $('toToday').style.display=cv.rightDays>0.6?'':'none';
 }
+matchMedia('(prefers-color-scheme: light)').addEventListener&&matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>drawChart()); // 系統切換深淺色時重畫圖表
 $('cscroll').addEventListener('scroll',()=>{if(cv.bubble&&performance.now()-(cv.drawAt||0)>150)hideBubble();if(!cv.raf)cv.raf=requestAnimationFrame(()=>{cv.raf=0;updateRange();});},{passive:true});
 function hideBubble(){clearTimeout(cv.bt);if(cv.bubble||cv.selMs!=null){cv.bubble=false;cv.selMs=null;drawChart();}}
 $('chart').addEventListener('click',e=>{
@@ -571,10 +660,13 @@ function upd(){
 }
 async function save(){
   const rec={ts:new Date($('dt').value).getTime()||Date.now(),sys:$('wSys')._get(),dia:$('wDia')._get(),pulse:$('wPul')._get(),note:$('note').value.trim()};
-  if(rec.dia>=rec.sys&&!confirm('舒張壓不低於收縮壓，確定要保存嗎？'))return;
+  if(rec.dia>=rec.sys&&!(await dlg({title:'數值可能有誤',msg:'舒張壓不低於收縮壓，通常是輸入錯誤。\n確定要保存這筆記錄嗎？',ok:'仍要保存',cancel:'回去修改'})))return;
   try{records=await api('addRecord',rec);go('home');}catch(e){toast('保存失敗：'+(e.message||e));}
 }
-async function del(id){if(!confirm('刪除這筆記錄？'))return;try{records=await api('deleteRecord',id);render();}catch(e){toast('刪除失敗');}}
+/* 刪除不再彈確認，改成「已刪除．復原」提示條（6 秒內可復原） */
+async function del(id){const rec=records.find(r=>r.id===id);if(!rec)return;
+  try{records=await api('deleteRecord',id);render();toast('已刪除這筆記錄',{label:'復原',fn:()=>undoDel(rec)});}catch(e){toast('刪除失敗，請再試一次');}}
+async function undoDel(rec){try{records=await api('addRecord',rec);render();toast('已復原');}catch(e){toast('復原失敗，請重新新增這筆記錄');}}
 
 /* ---- 設定 / 提醒 ---- */
 function fillSettings(){
@@ -650,17 +742,17 @@ function handleFile(e){
   const rd=new FileReader();
   rd.onload=()=>{try{let rows;
     if(/\.(csv|txt)$/i.test(f.name))rows=parseCSV(decode(rd.result));
-    else{if(typeof XLSX==='undefined'){toast('無法載入 Excel 解析器，請另存成 CSV 再匯入');return;}
+    else{if(typeof XLSX==='undefined'){dlg({title:'無法讀取 Excel 檔',msg:'Excel 解析器需要連網載入一次，目前離線或載入失敗。\n下一步：連上網路後再試，或在試算表軟體另存成 CSV 再匯入。',ok:'知道了',cancel:null});e.target.value='';return;}
       const wb=XLSX.read(rd.result,{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];
       rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,dateNF:'yyyy-mm-dd hh:mm',defval:''});}
-    prepareImport(rows);}catch(err){toast('讀取失敗：'+(err.message||err));}
+    prepareImport(rows);}catch(err){dlg({title:'讀取失敗',msg:(err.message||err)+'\n下一步：確認檔案是 xlsx、xls 或 csv 且沒有損毀；也可以另存成 CSV 再匯入。',ok:'知道了',cancel:null});}
     e.target.value='';};
   rd.readAsArrayBuffer(f);
 }
 function readGs(){
   const u=$('gsUrl').value.trim();if(!u){toast('請貼上試算表網址或 ID');return;}
-  toast('讀取中…');
-  api('readSheetRows',u,$('gsTab').value.trim()).then(prepareImport).catch(e=>toast('讀取失敗：'+(e.message||e)));
+  busy('gsBtn',1,'讀取中…');
+  api('readSheetRows',u,$('gsTab').value.trim()).then(prepareImport).catch(e=>dlg({title:'讀取失敗',msg:(e.message||e)+'\n下一步：確認試算表網址或工作表名稱正確；讀取試算表需要先完成「雲端同步」設定。',ok:'知道了',cancel:null})).finally(()=>busy('gsBtn',0));
 }
 function detect(row){
   const m={};
@@ -712,7 +804,7 @@ function mapRows(rows){
 function prepareImport(rows){
   const {list,bad,found}=mapRows(rows);imp=list;
   const P=$('prev');
-  if(!list.length){P.innerHTML=`沒有讀到有效的記錄。請確認有「日期」「收縮壓」「舒張壓」欄位。${bad?`（${bad} 列格式不符）`:''}`;return;}
+  if(!list.length){P.innerHTML=`沒有讀到有效的記錄。請確認有「日期」「收縮壓」「舒張壓」欄位；可先用上方「匯出 CSV」看標準格式。${bad?`（${bad} 列格式不符）`:''}`;return;}
   list.sort((a,b)=>a.ts-b.ts);
   const sample=list.slice(0,5).map(r=>`<tr><td>${fmt(r.ts)}</td><td>${r.sys}/${r.dia}</td><td>${r.pulse||'-'}</td></tr>`).join('');
   P.innerHTML=`讀到 <b>${list.length}</b> 筆有效資料${bad?`，${bad} 列略過（格式不符）`:''}${found?'':'（未找到標題列，依「日期、收縮壓、舒張壓、脈搏、備註」順序讀取）'}。<table>${sample}</table>${list.length>5?'<div style="color:var(--sub)">…</div>':''}<button class="save" style="width:100%;margin-top:12px" onclick="doImport()">匯入 ${list.length} 筆</button>`;
@@ -721,7 +813,7 @@ async function doImport(){
   if(!imp||!imp.length)return;
   try{const r=await api('importRecords',imp);records=r.records;imp=null;$('prev').innerHTML='';
     toast(`已匯入 ${r.added} 筆${r.skipped?`，重複略過 ${r.skipped} 筆`:''}`);}
-  catch(e){toast('匯入失敗：'+(e.message||e));}
+  catch(e){dlg({title:'匯入失敗',msg:(e.message||e)+'\n你的記錄沒有被改動。下一步：確認網路正常後再按一次「匯入」。',ok:'知道了',cancel:null});}
 }
 
 /* ---- 雲端連線設定 ---- */
@@ -733,20 +825,21 @@ function fillCfg(){
   $('btnInstall').style.display=(deferredInstall&&!st)?'block':'none';
   $('instNote').textContent=st?'已在主畫面模式執行。':(/iphone|ipad|ipod/i.test(navigator.userAgent)?'iPhone：用 Safari 開啟 → 分享 → 加入主畫面。':'Android：Chrome 選單 → 安裝應用程式（或按上方按鈕）。');
 }
-async function saveCfg(){
+async function saveCfg(){busy('cfgSave',1,'連線中…');try{await saveCfg0();}finally{busy('cfgSave',0);}}
+async function saveCfg0(){
   const url=$('cfgUrl').value.trim(),token=$('cfgTok').value.trim();
   if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(url)){toast('網址應該是 https://script.google.com/…/exec');return;}
   if(!token){toast('請輸入 API 密碼');return;}
   const old=CFG();SV('bpCfg',{url,token});
-  try{await remote('ping');}catch(e){SV('bpCfg',old);toast('連線失敗：'+(e.message||e));return;}
+  try{await remote('ping');}catch(e){SV('bpCfg',old);dlg({title:'連線失敗',msg:(e.message||e)+'\n下一步請確認：\n1. 網址以 /exec 結尾\n2. 部署時「誰可以存取」選「任何人」\n3. 密碼與 Code.gs 的 API_TOKEN 相同',ok:'知道了',cancel:null});return;}
   if(!old.url){ // 首次連線：把這支手機上的記錄送上雲端（重複的會被略過）
     SV('bpQ',[...LS('bpQ',[]),...LS('bp',[]).map(rec=>({op:'add',rec,k:uid()}))]);}
   toast('已連線，同步中…');
   await sync();fillCfg();setStatus();
   if(syncErr)toast('同步失敗：'+syncErr);else toast('已連線並同步');
 }
-function clearCfg(){
-  if(!confirm('改回僅本機模式？手機上的記錄會保留，之後不再同步。'))return;
+async function clearCfg(){
+  if(!(await dlg({title:'改回僅本機模式？',msg:'手機上的記錄會保留，但之後不再同步到雲端。',ok:'改回本機',cancel:'取消',danger:true})))return;
   localStorage.removeItem('bpCfg');SV('bpQ',[]);fillCfg();setStatus();toast('已改為僅本機模式');
 }
 
@@ -759,18 +852,38 @@ function doInstall(){
   deferredInstall.prompt();
   deferredInstall.userChoice.finally(()=>{deferredInstall=null;$('btnInstall').style.display='none';});
 }
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* 新版提示：新 sw 安裝好會先等待，按「立即更新」才換版並重新載入 */
+let wantReload=false;
+function showUpd(w){$('upd').classList.add('on');$('updBtn').onclick=()=>{wantReload=true;w.postMessage('SKIP_WAITING');};}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const ask=w=>{if(w&&navigator.serviceWorker.controller)showUpd(w);};
+    ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w);});});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{});});
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wantReload)location.reload();});
+}
 window.addEventListener('online',()=>{setStatus();sync();});
 window.addEventListener('offline',setStatus);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
-$('sync').onclick=()=>{if(CFG().url)sync();else go('settings');};
+$('sync').onclick=async()=>{
+  if(!CFG().url){go('settings');return;}
+  if(!syncErr){sync();return;}
+  const r=await dlg({title:'同步失敗',msg:syncErr+'\n\n記錄都還安全地存在這支手機，連上網路後會自動重試。',ok:'立即重試',cancel:'檢查設定'});
+  if(r===true)sync();else if(r===false)go('settings');};
+
+/* ---- 首次使用引導：只在沒有記錄、沒連雲端、沒看過時出現一次 ---- */
+function maybeOnb(){if(!records.length&&!CFG().url&&!LS('bpOnb',0))$('onb').classList.add('on');}
+function closeOnb(toSettings){$('onb').classList.remove('on');try{SV('bpOnb',1);}catch(e){}if(toSettings===true)go('settings');}
 
 /* ---- 啟動 ---- */
 hydrateIcons();
 Promise.all([api('getRecords').catch(()=>[]),api('getSettings').catch(()=>null)]).then(([r,s])=>{
-  records=r||[];settings=s||DEF_SET();render();checkBanner();setStatus();
+  records=r||[];settings=s||DEF_SET();render();checkBanner();setStatus();maybeOnb();
   // 主畫面圖示長按的「新增記錄」捷徑
-  if(new URLSearchParams(location.search).get('action')==='new'){go('new');history.replaceState(null,'',location.pathname);}});
+  if(new URLSearchParams(location.search).get('action')==='new'){go('new');history.replaceState(null,'',location.pathname);}}).finally(()=>{$('splash').classList.add('off');setTimeout(()=>$('splash').remove(),400);});
+setTimeout(()=>{const e=$('splash');if(e)e.remove();},4000); // 保險：最久 4 秒一定收起啟動畫面
 </script>
 </body>
 </html>

@@ -1,11 +1,14 @@
 // 血壓記錄 — Service Worker：App 本體快取，離線也能開啟
 // 更新 App 後請把 VERSION 加 1，使用者下次開啟就會換新版。
-const VERSION = 'bp-v11';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const VERSION = 'bp-v12';
+const SHELL = ['./', './index.html', './install.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './qr-install.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // 不再自動 skipWaiting：新版先等待，App 內跳出「有新版本可用」，使用者按下才換版
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
 });
+
+self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
 
 self.addEventListener('activate', e => {
   e.waitUntil(

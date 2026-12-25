@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>安裝「血壓記錄」</title>
+<meta name="theme-color" content="#1b2035">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="血壓">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+/* 安裝頁：深色為主，系統為淺色時自動換淺色 */
+:root{--bg:#1b2035;--s:#262d48;--ink:#f3f5fb;--mu:#98a1c2;--ln:rgba(255,255,255,.09);--ac:#5b8cff;--ai:#fff;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f2f4fa;--s:#fff;--ink:#161b2e;--mu:#5d6788;--ln:rgba(20,30,70,.1);--ac:#3d6df0;--ai:#fff;color-scheme:light}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+.w{max-width:620px;margin:0 auto}
+.head{display:flex;align-items:center;gap:14px;margin:22px 0 6px}
+.head img{width:64px;height:64px;border-radius:15px}
+h1{font-size:1.6rem;margin:0}.sub{color:var(--mu);margin:2px 0 18px}
+.qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.qr>svg{width:190px;height:190px;border-radius:12px;flex:none;background:#fff}
+.qr .t{flex:1;min-width:200px}.url{word-break:break-all;font-size:.88rem;color:var(--mu);margin:0 0 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s}
+.b:active{transform:scale(.97)}
+.b.p{background:var(--ac);border-color:transparent;color:var(--ai)}
+.b.big{width:100%;margin-top:14px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:6px 18px 14px;margin-top:14px}
+.card h2{font-size:1.05rem;margin:14px 0 4px;display:flex;align-items:center;gap:8px}
+.card ol{margin:0;padding-left:1.35em}.card li{margin:3px 0}
+.note{color:var(--mu);font-size:.88rem;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;transition:transform .25s;z-index:9}.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.btns,.toast,.big{display:none}body{background:#fff;color:#000}}
+</style></head><body><div class="w">
+<div class="head"><img src="icon-192.png" alt="" width="64" height="64"><div><h1>安裝「血壓記錄」</h1></div></div>
+<p class="sub">裝到主畫面後像一般 App 一樣開啟，沒有網路也能記錄。</p>
+
+<div class="qr">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 43 43" shape-rendering="crispEdges" role="img" aria-label="安裝頁 QR Code" id="qrsvg"><rect x="-5" y="-5" width="43" height="43" fill="#fff"/><path fill="#000" d="M0 0h7v1h-7zM9 0h1v1h-1zM11 0h3v1h-3zM16 0h6v1h-6zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h6v1h-6zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h6v1h-6zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h6v1h-6zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM14 7h2v1h-2zM20 7h2v1h-2zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h5v1h-5zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h1v1h-1zM8 9h3v1h-3zM16 9h4v1h-4zM21 9h3v1h-3zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h3v1h-3zM6 10h3v1h-3zM12 10h1v1h-1zM15 10h1v1h-1zM20 10h3v1h-3zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h4v1h-4zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h4v1h-4zM24 11h3v1h-3zM28 11h3v1h-3zM0 12h7v1h-7zM8 12h2v1h-2zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h4v1h-4zM27 12h3v1h-3zM0 13h1v1h-1zM3 13h2v1h-2zM7 13h6v1h-6zM14 13h8v1h-8zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM1 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h2v1h-2zM18 14h1v1h-1zM21 14h2v1h-2zM25 14h2v1h-2zM28 14h4v1h-4zM3 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM21 15h2v1h-2zM24 15h4v1h-4zM29 15h2v1h-2zM0 16h4v1h-4zM6 16h6v1h-6zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h3v1h-3zM27 16h3v1h-3zM32 16h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM11 17h2v1h-2zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h3v1h-3zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h4v1h-4zM1 18h1v1h-1zM5 18h2v1h-2zM8 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h2v1h-2zM24 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM2 19h2v1h-2zM5 19h1v1h-1zM8 19h1v1h-1zM17 19h6v1h-6zM25 19h1v1h-1zM27 19h4v1h-4zM32 19h1v1h-1zM6 20h1v1h-1zM11 20h6v1h-6zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM0 21h3v1h-3zM5 21h1v1h-1zM9 21h3v1h-3zM14 21h2v1h-2zM18 21h3v1h-3zM23 21h1v1h-1zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h4v1h-4zM10 22h4v1h-4zM15 22h2v1h-2zM21 22h2v1h-2zM25 22h2v1h-2zM30 22h2v1h-2zM0 23h1v1h-1zM3 23h1v1h-1zM11 23h5v1h-5zM18 23h6v1h-6zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM4 24h1v1h-1zM6 24h4v1h-4zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h8v1h-8zM31 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h3v1h-3zM22 25h3v1h-3zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM11 26h3v1h-3zM15 26h2v1h-2zM18 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM11 27h2v1h-2zM15 27h2v1h-2zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h2v1h-2zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM14 28h2v1h-2zM18 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h1v1h-1zM13 29h5v1h-5zM19 29h1v1h-1zM21 29h1v1h-1zM23 29h3v1h-3zM28 29h1v1h-1zM30 29h3v1h-3zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h4v1h-4zM18 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h2v1h-2zM12 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h4v1h-4zM13 32h2v1h-2zM16 32h2v1h-2zM19 32h2v1h-2zM22 32h1v1h-1zM24 32h1v1h-1zM26 32h2v1h-2zM31 32h1v1h-1z"/></svg>
+<div class="t">
+<p class="url" id="u">https://mathedu-prog.github.io/bp-tracker/install.html</p>
+<div class="btns">
+<button class="b" id="cp"><svg class="ic" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>複製連結</button>
+<button class="b" id="dl"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>儲存 QR 圖</button>
+<a class="b" href="./"><svg class="ic" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>直接開啟</a>
+</div></div></div>
+
+<button class="b p big" id="inst" style="display:none"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>一鍵安裝到這台裝置</button>
+<p class="note" id="stn"></p>
+
+<div class="card"><h2>iPhone／iPad（Safari）</h2>
+<ol><li>用 <b>Safari</b> 開啟上面的網址（其他瀏覽器不能加入主畫面）</li><li>點下方工具列的「分享」圖示</li><li>往下滑，選「加入主畫面」</li><li>確認名稱後點右上角「新增」</li></ol></div>
+<div class="card"><h2>Android（Chrome）</h2>
+<ol><li>用 <b>Chrome</b> 開啟上面的網址</li><li>按上方「一鍵安裝」，或點右上角「⋮」→「安裝應用程式」</li><li>點「安裝」</li></ol></div>
+<div class="card"><h2>電腦（Chrome／Edge）</h2>
+<ol><li>開啟上面的網址</li><li>點網址列右側的「安裝」圖示，再點「安裝」</li></ol></div>
+<p class="note">安裝後可離線開啟；有新版本時，App 內會跳出「有新版本可用」，按「立即更新」即可。</p>
+</div><div class="toast" id="t" role="status"></div>
+<script>
+"use strict";
+(function(){
+  var t=document.getElementById("t"),dp=null;
+  function show(m){t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}
+  /* 複製連結 */
+  document.getElementById("cp").onclick=function(){
+    var u=document.getElementById("u").textContent;
+    try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){show("已複製連結")},function(){fb(u)})}else fb(u)}catch(e){fb(u)}
+  };
+  function fb(u){try{var a=document.createElement("textarea");a.value=u;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();show("已複製連結")}catch(e){show("請長按網址自行複製")}}
+  /* 儲存 QR 圖：把頁面上的 SVG 畫成 PNG（檔名 qr-install.png） */
+  document.getElementById("dl").onclick=function(){
+    var svg=new XMLSerializer().serializeToString(document.getElementById("qrsvg")),img=new Image();
+    img.onload=function(){var c=document.createElement("canvas");c.width=c.height=1024;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1024,1024);x.imageSmoothingEnabled=false;x.drawImage(img,0,0,1024,1024);
+      c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="qr-install.png";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);show("已儲存 QR 圖")})};
+    img.onerror=function(){show("儲存失敗，請直接截圖")};
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  };
+  /* 一鍵安裝（Android／電腦的 Chrome、Edge） */
+  var inst=document.getElementById("inst"),stn=document.getElementById("stn");
+  var standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(standalone)stn.textContent="這台裝置已經安裝了。";
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!standalone)inst.style.display="inline-flex"});
+  window.addEventListener("appinstalled",function(){inst.style.display="none";show("已安裝到主畫面")});
+  inst.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;inst.style.display="none"})};
+  if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))stn.textContent="iPhone 不支援一鍵安裝，請照下方 Safari 步驟操作。";
+  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("./sw.js").catch(function(){})}
+})();
+</script></body></html>
